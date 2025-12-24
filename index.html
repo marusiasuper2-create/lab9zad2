@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Юридические услуги</title>
+  <style>      
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      color: #F5F5F5;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background-color: #1C1C1C;
+    }
+    .nav-left {
+      display: flex;
+      gap: 30px;
+    }
+    .nav-left a {
+      color: #CCC;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .phone-button {
+      padding: 10px 20px;
+      background-color: #BFA76F;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background-color 0.3s ease;
+    }
+    .phone-button:hover {
+      background-color: #A67C00;
+    }
+    .main-section {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      height: 90vh;
+      padding: 0 60px;
+      background-image: url('https://zastavki.gas-kvas.com/uploads/posts/2024-09/zastavki-gas-kvas-com-dhen-p-zastavki-na-rabochii-stol-yuridicheskie-4.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .main-nav {
+      display: flex;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .main-nav a {
+      font-size: 28px;
+      font-weight: bold;
+      color: #ffffff;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .main-nav a:hover {
+      color: #BFA76F;
+    }
+    h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 24px;
+      margin-bottom: 30px;
+      max-width: 600px;
+      color: #ffffff;
+    }
+    .cta-button {
+      padding: 15px 30px;
+      font-size: 18px;
+      background-color: #BFA76F;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+    .cta-button:hover {
+      background-color: #A67C00;
+    }
+    .achievements {
+      width: 100vw;
+      min-height: 100vh;
+      background-color: #1C1C1C; 
+      font-family: 'Segoe UI', sans-serif;
+      padding: 60px 20px;
+    }
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      text-align: center;
+      align-items: center;
+    }
+    .achievements h2 {
+         text-align: center; width: 100%; /* заголовок занимает всю ширину */ 
+        display: block; 
+        margin: 0 auto 40px;/* центрируем и задаём нижний отступ */ 
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 40px;
+      color: #CCC;
+    }
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+    .card {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 350px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card img {
+      width: 110px;
+      height: 110px;
+      margin-bottom: 15px;
+    }
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #222;
+    }
+    .card p {
+      font-size: 16px;
+      color: #555;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #BFA76F; 
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 500;
+      transition: background-color 0.3s ease;
+    }
+    .btn:hover {
+      background-color: #A67C00;
+    }
+    .burger-menu {
+      display: none;
+      position: relative;
+      padding: 10px 20px;
+      background-color: #1C1C1C;
+    }
+    .burger-icon {
+      font-size: 28px;
+      cursor: pointer;
+      color: #fff;
+    }
+    .burger-links {
+      display: none;
+      flex-direction: column;
+      background-color: #1C1C1C;
+      position: absolute;
+      top: 40px;
+      right: 0;
+      padding: 10px;
+    }
+    .burger-links a {
+      color: #fff;
+      padding: 10px;
+      text-decoration: none;
+    }
+    .burger-links a:hover {
+      background-color: #BFA76F;
+    }
+    @media (max-width: 768px) {
+      .burger-menu {
+        display: block;
+      }
+    }
+    .contact {
+      background-color: #1C1C1C;
+      padding: 40px;
+      text-align: center;
+      color: #fff;
+    }
+    .feedback-btn-container {
+  display: flex;              /* используем flex */
+  justify-content: center;    /* по центру горизонтально */
+  align-items: center;        /* по центру вертикально */
+  background-color: #000;     /* чёрный фон */
+  padding: 40px;              /* отступы */
+}
+
+.feedback-btn {
+  padding: 15px 30px;
+  font-size: 18px;
+  background-color: #BFA76F;  /* фирменный золотистый цвет */
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.feedback-btn:hover {
+  background-color: #A67C00;
+}
+
+    .achievements h2, .contact h2 { text-align: center; }
+
+    .feedback-form { 
+      max-width: 500px; margin: 30px auto; 
+      background-color: #2a2a2a; 
+      padding: 20px; border-radius: 8px; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3); } 
+      .feedback-form .form-group { margin-bottom: 15px; text-align: left; } 
+      .feedback-form label { display: block; margin-bottom: 5px; color: #CCC; font-weight: bold; } 
+      .feedback-form input, .feedback-form textarea {
+        width: 100%; padding: 10px; border: 1px solid #555; 
+        border-radius: 6px; background-color: #1C1C1C; color: #fff; font-size: 14px; } 
+        .feedback-form input:focus, .feedback-form textarea:focus { outline: none; border-color: #BFA76F; box-shadow: 0 0 5px #BFA76F; } 
+        .feedback-form button { width: 100%; margin-top: 10px; }
+
+    /* стили для секции технологий */
+    .skills-section h2 { text-align: center; width: 100%; /* заголовок занимает всю ширину */ 
+        display: block; 
+        margin: 0 auto 40px;/* центрируем и задаём нижний отступ */ }
+    .skills-section {
+      padding: 80px 20px;
+      background-color: #BFA76F;
+      color: #000;
+    }
+    .skills-section h2 {
+      text-align: center;
+      font-size: 2.5em;
+      margin-bottom: 40px;
+      color: #000;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .skill-card {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 20px;
+      transition: transform 0.3s ease;
+    }
+    .skill-card:hover { transform: translateY(-5px); }
+    .skill-card img {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      margin-right: 20px;
+      flex-shrink: 0;
+    }
+    .skill-text { flex: 1; }
+    .skill-text h3 { font-size: 1.4em; margin-bottom: 10px; color: #000; }
+    .skill-text p { font-size: 1em; color: #555; }
+    @media (max-width: 768px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .skill-card { flex-direction: column; text-align: center; }
+      .skill-card img { margin: 0 0 15px 0; }
+    }
+
+
+
+    .contact h2 { text-align: center; /* выравнивание текста по центру */ 
+        width: 100%; /* заголовок занимает всю ширину */ 
+        display: block; /* гарантируем блочный элемент */ 
+        margin: 20px auto; /* отступы сверху/снизу и авто по бокам */ 
+        font-size: 28px; /* размер шрифта */ 
+        color: #BFA76F; /* фирменный золотистый цвет */ }
+  </style>
+   
+</head>
+<body>
+  <div class="top-bar">
+    <div class="nav-left">
+      <a href="#">Главная</a>
+      <a href="#services">Наши услуги</a>
+      <a href="#contact">Контакты</a>
+    </div>
+    <a href="#contact" class="phone-button">Заказать звонок</a>
+  </div>
+
+  <div class="burger-menu">
+    <div class="burger-icon">&#9776;</div>
+    <div class="burger-links">
+      <a href="#services">Наши услуги</a>
+      <a href="#achievements">Достижения</a>
+      <a href="#contact">Контакты</a>
+    </div>
+  </div>
+
+  <section class="main-section" id="services">
+    <div class="main-nav">
+      <a href="#">Бизнес</a>
+      <a href="#">Иммиграция</a>
+      <a href="#">Суд</a>
+    </div>
+    <h1>Юридические услуги</h1>
+    <h2>Мы станем вашим щитом в правовом поле.</h2>
+    <a href="#contact" class="cta-button">Заказать консультацию</a>
+  </section>
+
+  <section class="achievements" id="achievements">
+    <div class="container">
+      <h2>Наши достижения</h2>
+      <div class="cards">
+        <div class="card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNk6CgqNK02F-nfWO7LZXiaJLUYE2lMu5NEA&s">
+          <h3>Победа в арбитражном суде</h3>
+          <p>Успешно защитили интересы клиента в сложном арбитражном процессе на сумму более 1,5 млн BYN.</p>
+          <a href="#" class="btn">Подробнее</a>
+        </div>
+        <div class="card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkRwnVO2e_9X041ciGTwIfTO-3vZ-CxiMbAw&s">
+          <h3>Более 500 выигранных дел</h3>
+          <p>Наши юристы добились положительного исхода в более чем 500 судебных разбирательствах.</p>
+          <a href="#" class="btn">Подробнее</a>
+        </div>  
+        <div class="card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkRwnVO2e_9X041ciGTwIfTO-3vZ-CxiMbAw&s">
+          <h3>Участие в законотворчестве</h3>
+          <p>Наши эксперты принимали участие в разработке предложений по изменению законодательства в сфере предпринимательства.</p>
+          <a href="#" class="btn">Подробнее</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills-section" id="skills">
+    <h2>Предлагаемые технологии и услуги</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <img src="data:image/png;base64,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" alt="Электронное правосудие">
+        <div class="skill-text">
+          <h3>Электронное правосудие</h3>
+          <p>Использование онлайн‑систем для подачи исков, отслеживания дел и получения судебных решений.</p>
+        </div>
+      </div>
+      <div class="skill-card">
+        <img src="data:image/png;base64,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" alt="Документооборот">
+        <div class="skill-text">
+          <h3>Электронный документооборот</h3>
+          <p>Автоматизация договоров и заявлений, хранение юридических документов в защищённых облачных сервисах.</p>
+        </div>
+      </div>
+      <div class="skill-card">
+        <img src="data:image/png;base64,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" alt="Правовые базы данных">
+        <div class="skill-text">
+          <h3>Правовые базы данных</h3>
+          <p>Работа с национальными и международными правовыми системами для поиска и анализа законодательства.</p>
+        </div>
+      </div>
+      <div class="skill-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyugc7IVr50hPOcPJRMgH6Spv36vJO9ppDTA&s" alt="LegalTech">
+        <div class="skill-text">
+          <h3>LegalTech‑аналитика</h3>
+          <p>Использование технологий анализа судебной практики и прогнозирования исходов дел.</p>
+        </div>
+      </div>
+      <div class="skill-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZ0XcjlB7zWYTS9mK3wJX0eVUm070i_WQEuQ&s" alt="Онлайн‑консультации">
+        <div class="skill-text">
+          <h3>Онлайн‑консультации</h3>
+          <p>Проведение юридических консультаций через видеоконференции и специализированные платформы.</p>
+        </div>
+      </div>
+      <div class="skill-card">
+        <img src="data:image/png;base64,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" alt="Международное право">
+        <div class="skill-text">
+          <h3>Международное право и комплаенс</h3>
+          <p>Сопровождение сделок и проверка соответствия требованиям законодательства разных стран.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+<section class="contact" id="contact"> 
+  <p>Телефон: +375 (29) 123-45-67</p> <p>Email: info@lawfirm.by</p> 
+  <p>Адрес: г. Минск, ул. Правовая, 10</p> 
+  <h2>Оставьте свой отзыв</h2>
+<form id="feedbackForm" action="https://getform.io/f/adrkneea" method="POST" class="feedback-form"> 
+  <div class="form-group"> <label for="name">Ваше имя:</label> <input type="text" id="name" name="name" required> </div> 
+  <div class="form-group"> <label for="email">Ваш email:</label> <input type="email" id="email" name="email" required> </div> 
+  <div class="form-group"> <label for="message">Сообщение:</label> <textarea id="message" name="message" rows="5" required></textarea> </div> 
+  <button type="submit" class="cta-button">Отправить</button> </form>
+  </section>
+
+
+
+  <script>
+    // обработчик для кнопки консультации
+    document.querySelector('.cta-button').addEventListener('click', function(e) {
+      e.preventDefault();
+      alert('Спасибо! Мы свяжемся с вами для консультации.');
+    });
+
+    // обработчики для всех кнопок "Подробнее"
+    document.querySelectorAll('.btn').forEach(function(button) {
+      button.addEventListener('click', function(e) {
+        e.preventDefault();
+        alert('Здесь будет подробная информация о достижении.');
+      });
+    });
+
+    // бургер-меню переключение
+    const burgerIcon = document.querySelector('.burger-icon');
+    const burgerLinks = document.querySelector('.burger-links');
+
+    burgerIcon.addEventListener('click', function() { if (burgerLinks.style.display === '' || burgerLinks.style.display === 'none') { burgerLinks.style.display = 'flex'; } else { burgerLinks.style.display = 'none'; } });
+  </script>
+  <script> const feedbackBtn = document.getElementById('feedbackBtn'); 
+  const feedbackForm = document.getElementById('feedbackForm'); 
+  feedbackBtn.addEventListener('click', function() { if (feedbackForm.style.display === 'none' || feedbackForm.style.display === '') { feedbackForm.style.display = 'block'; 
+  } else { feedbackForm.style.display = 'none'; } }); </script>
+</body>
+</html>
